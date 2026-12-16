@@ -5,3 +5,6 @@
 /documentos/publicos/*
 !/documentos/publicos/*.asc
 /.vigia.json
+/site.novo/
+/site.velho/
+/estados/*.parcial*
