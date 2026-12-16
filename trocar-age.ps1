@@ -7,7 +7,7 @@
 # Ela passa por um arquivo temporário, legível só por você, apagado no fim,
 # porque o "proof age" confere a posse abrindo um teste com ele.
 # Para abrir depois algo cifrado para a chave nova:
-#   op read "op://Private/<título>/identidade" | age -d -i - ARQUIVO.age
+#   op read "op://Private/1208.sh age hibrida AAAA-MM-DD/identidade" | age -d -i - ARQUIVO.age
 param(
     [string]$Cofre = 'Private',
     [switch]$Ensaio
@@ -24,7 +24,7 @@ $proof = Join-Path $proofDir 'proof.exe'
 $env:PROOF_GPG = 'C:\Program Files\GnuPG\bin\gpg.exe'
 $bash = 'C:\Program Files\Git\bin\bash.exe'
 $data = Get-Date -Format 'yyyy-MM-dd'
-$titulo = "1208.sh age híbrida $data"
+$titulo = "1208.sh age hibrida $data"   # sem acento: o op recusa acento em op://
 
 Passo 'Conferindo as ferramentas'
 foreach ($c in 'age', 'age-keygen', 'git', 'ssh') {
@@ -83,10 +83,14 @@ try {
                 @{ id = 'notesPlain'; label = 'notesPlain'; type = 'STRING'; purpose = 'NOTES'; value = "Chave age do 1208.sh registrada em $data.`nDestinatário (público):`n$destinatario`n`nPara abrir: op read `"op://$Cofre/$titulo/identidade`" | age -d -i - ARQUIVO.age" }
             )
         } | ConvertTo-Json -Depth 4 -Compress
-        $modelo | & op item create --vault $Cofre - | Out-Null
+        $criado = $modelo | & op item create --vault $Cofre --format json - | ConvertFrom-Json
         $modelo = $null
-        $lido = (& op read "op://$Cofre/$titulo/identidade").Trim()
-        if ($lido -ne $segredo) { throw 'a identidade lida de volta do 1Password não bate; nada foi registrado no acervo.' }
+        $lido = ''
+        try { $lido = (& op read "op://$Cofre/$($criado.id)/identidade").Trim() } catch { }
+        if ($lido -ne $segredo) {
+            & op item delete $criado.id --vault $Cofre --archive | Out-Null
+            throw 'a identidade lida de volta do 1Password não bate; o item foi para o arquivo do 1Password e nada foi registrado no acervo.'
+        }
         Ok "item `"$titulo`" no cofre $Cofre, lido de volta e conferido"
     }
 
