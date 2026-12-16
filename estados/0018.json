@@ -1,0 +1,22 @@
+{
+  "versao": 3,
+  "numero": 18,
+  "anterior": "16476d74cf7aa95e5828ad7d70ffa6dee464086b10883a81e2da9ca5d67b7a41",
+  "data": "2026-12-16T23:06:01Z",
+  "impressao": "7C3A051F5EA99005FC1378824E7F9C514F1DAC87",
+  "afirmacoes": [
+    "mailto:pablo@pablomurad.com"
+  ],
+  "enderecos": [
+    "https://1208.sh"
+  ],
+  "itens": {
+    "raiz": "233f10bda3fc2cd6514edbd3a2293a003b4049270bd6efc5127f72c6b64bd4bd",
+    "total": 2
+  },
+  "pq": {
+    "algoritmo": "ML-DSA-65",
+    "impressao": "b1166b760f440b06bd30acef8220ad568f1269f607310559cac7b0ce29a79a67",
+    "desde": 18
+  }
+}
