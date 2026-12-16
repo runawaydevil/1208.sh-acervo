@@ -6,4 +6,4 @@ PROOF_GPG="${PROOF_GPG:-C:/Program Files/GnuPG/bin/gpg.exe}" ../proof-pablo/proo
 git add -A
 git diff --cached --quiet || git commit -q -m "Publicação"
 git push -q
-echo "Publicado. O servidor gera o site em até uma hora, ou na hora com: ssh skullserver-claude systemctl start proof-1208"
+echo "Publicado. O servidor gera o site em até uma hora, ou na hora com: ssh skullserver systemctl start proof-1208"
